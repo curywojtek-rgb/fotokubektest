@@ -1,0 +1,18 @@
+# Konfiguracja deployu na Render (Blueprint).
+# Render automatycznie ustawia RENDER_EXTERNAL_URL - sklep użyje go jako adresu.
+services:
+  - type: web
+    name: fotokubek
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    envVars:
+      - key: ADMIN_PASS
+        sync: false
+      - key: OWNER_PASS
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
