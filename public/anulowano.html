@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Płatność anulowana – FotoKubek</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="/"><span class="logo__icon" aria-hidden="true">☕</span><span>Foto<b>Kubek</b></span></a>
+</header>
+<main class="center-page">
+  <div class="card">
+    <div class="status-icon">🙈</div>
+    <h1 style="font-size:2rem">Płatność anulowana</h1>
+    <p style="color:var(--muted)">Nic się nie stało – zamówienie nie zostało opłacone i nie zostanie zrealizowane.</p>
+    <p id="order-line" hidden style="color:var(--muted);font-size:.9rem">Numer zamówienia: <strong id="order-id"></strong></p>
+    <p style="margin-top:18px">
+      <a class="btn btn--primary" href="/#zamow">Spróbuj ponownie</a>
+      <a class="btn btn--ghost" href="/">Wróć do sklepu</a>
+    </p>
+  </div>
+</main>
+<script>
+  const id = new URLSearchParams(location.search).get('order');
+  if (id) { document.getElementById('order-id').textContent = id; document.getElementById('order-line').hidden = false; }
+</script>
+</body>
+</html>

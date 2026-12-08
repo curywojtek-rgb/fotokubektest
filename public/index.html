@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FotoKubek – kubki z Twoim zdjęciem</title>
+  <meta name="description" content="Kubki ceramiczne z Twoim zdjęciem. Drukujemy w 24 h, wysyłamy w 1–2 dni robocze. Klasyczny, magiczny i premium.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="/">
+    <span class="logo__icon" aria-hidden="true">☕</span>
+    <span>Foto<b>Kubek</b></span>
+  </a>
+  <nav class="nav" aria-label="Menu">
+    <a href="#kubki">Kubki</a>
+    <a href="#jak-to-dziala">Jak to działa</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn--small" href="#zamow">Zamów</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__copy">
+      <p class="eyebrow">Kubki ze zdjęciem · druk w 24 h</p>
+      <h1>Twój kubek.<br>Twoje zdjęcie.<br><em>Twoja historia.</em></h1>
+      <p class="lead">Zamień ulubione wspomnienie w kubek, z którego będziesz pić każdą kawę. Drukujemy w 24 godziny, wysyłamy w 1–2 dni robocze.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#zamow">Zamów swój kubek</a>
+        <a class="btn btn--ghost" href="#kubki">Zobacz wzory</a>
+      </div>
+      <ul class="trust">
+        <li>✓ Darmowa dostawa od 149 zł</li>
+        <li>✓ Zdjęcie sprawdzamy ręcznie</li>
+        <li>✓ Bezpieczne płatności</li>
+      </ul>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      <svg viewBox="0 0 340 300" class="hero-mug">
+        <ellipse cx="160" cy="272" rx="120" ry="16" fill="rgba(74,44,32,.10)"/>
+        <path d="M170 100 h20 a52 52 0 0 1 0 104 h-20 v-22 h20 a30 30 0 0 0 0-60 h-20 z" fill="#e4b7a2"/>
+        <path d="M70 70 h130 v150 a52 52 0 0 1-52 52 h-26 a52 52 0 0 1-52-52 z" fill="#f3e3d6"/>
+        <ellipse cx="135" cy="70" rx="65" ry="13" fill="#e8cdba"/>
+        <ellipse cx="135" cy="70" rx="52" ry="9" fill="#4a2c20" opacity=".85"/>
+        <rect x="88" y="96" width="94" height="82" rx="8" fill="#fff"/>
+        <rect x="88" y="96" width="94" height="82" rx="8" fill="none" stroke="#e8cdba" stroke-width="3"/>
+        <circle cx="122" cy="122" r="11" fill="#f2b866"/>
+        <path d="M96 168 l26-30 18 20 14-14 22 24 z" fill="#b7cdb9"/>
+        <path d="M96 168 l26-30 18 20 14-14 22 24 z" fill="none" stroke="#8fae94" stroke-width="2"/>
+        <path class="steam s1" d="M110 46 q-8-14 2-26" fill="none" stroke="#d9b8a6" stroke-width="6" stroke-linecap="round"/>
+        <path class="steam s2" d="M140 44 q-8-16 2-30" fill="none" stroke="#d9b8a6" stroke-width="6" stroke-linecap="round"/>
+        <path class="steam s3" d="M170 46 q-8-14 2-26" fill="none" stroke="#d9b8a6" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- PASEK -->
+  <div class="strip">
+    <span>☕ 330–400 ml ceramiki</span>
+    <span>🖨️ Druk sublimacyjny</span>
+    <span>📦 Wysyłka w 1–2 dni</span>
+    <span>💳 BLIK · karta · przelew</span>
+  </div>
+
+  <!-- PRODUKTY -->
+  <section id="kubki" class="section">
+    <div class="section__head">
+      <p class="eyebrow">Nasza kolekcja</p>
+      <h2>Wybierz swój kubek</h2>
+      <p>Każdy kubek robimy na zamówienie – ze zdjęciem, które do nas wyślesz.</p>
+    </div>
+    <div id="product-grid" class="product-grid" aria-live="polite">
+      <p class="loading">Ładowanie kubków…</p>
+    </div>
+  </section>
+
+  <!-- JAK TO DZIAŁA -->
+  <section id="jak-to-dziala" class="section section--alt">
+    <div class="section__head">
+      <p class="eyebrow">Prosto i szybko</p>
+      <h2>Jak to działa?</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="steps__num">1</span>
+        <h3>Wgraj zdjęcie</h3>
+        <p>Wybierz kubek i prześlij zdjęcie – JPG, PNG albo WEBP. Doradzimy, jeśli jakość będzie za niska.</p>
+      </li>
+      <li>
+        <span class="steps__num">2</span>
+        <h3>My drukujemy</h3>
+        <p>Ręcznie sprawdzamy każde zdjęcie i drukujemy je w 24 godziny na ceramice.</p>
+      </li>
+      <li>
+        <span class="steps__num">3</span>
+        <h3>Odbierz paczkę</h3>
+        <p>Pakujemy bezpiecznie i wysyłamy kurierem w 1–2 dni robocze. Gotowe!</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ZAMÓWIENIE -->
+  <section id="zamow" class="section">
+    <div class="section__head">
+      <p class="eyebrow">Zamówienie</p>
+      <h2>Zamów swój kubek</h2>
+      <p>Wypełnij formularz, a przejdziesz do bezpiecznej płatności.</p>
+    </div>
+
+    <form id="order-form" class="order-layout" novalidate>
+      <div class="card form-card">
+        <fieldset class="fieldset">
+          <legend>1. Kubek</legend>
+          <div id="order-products" class="order-products"></div>
+          <div class="qty-row">
+            <label for="qty">Ilość</label>
+            <div class="qty">
+              <button type="button" class="qty__btn" data-qty="-1" aria-label="Mniej">−</button>
+              <input id="qty" name="qty" type="number" min="1" max="20" value="1" inputmode="numeric">
+              <button type="button" class="qty__btn" data-qty="1" aria-label="Więcej">+</button>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>2. Twoje zdjęcie</legend>
+          <label class="upload" id="upload-zone">
+            <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+            <div id="upload-placeholder">
+              <span class="upload__icon">🖼️</span>
+              <strong>Kliknij, aby wybrać zdjęcie</strong>
+              <small>JPG, PNG lub WEBP · do 8 MB · najlepiej min. 1000 px szerokości</small>
+            </div>
+            <img id="photo-preview" alt="Podgląd zdjęcia" hidden>
+          </label>
+          <button type="button" id="remove-photo" class="link-btn" hidden>Usuń zdjęcie</button>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>3. Dane dostawy</legend>
+          <div class="fields">
+            <label>Imię i nazwisko
+              <input name="name" autocomplete="name" required minlength="2" placeholder="Jan Kowalski">
+            </label>
+            <label>E-mail
+              <input name="email" type="email" autocomplete="email" required placeholder="jan@example.com">
+            </label>
+            <label>Telefon (opcjonalnie)
+              <input name="phone" type="tel" autocomplete="tel" placeholder="+48 600 000 000">
+            </label>
+            <label>Adres
+              <input name="address" autocomplete="street-address" required placeholder="ul. Przykładowa 1">
+            </label>
+            <div class="fields__row">
+              <label>Kod pocztowy
+                <input name="postalCode" inputmode="numeric" required pattern="\d{2}-\d{3}" placeholder="00-000">
+              </label>
+              <label>Miejscowość
+                <input name="city" autocomplete="address-level2" required placeholder="Warszawa">
+              </label>
+            </div>
+          </div>
+          <label class="checkbox">
+            <input type="checkbox" id="terms" required>
+            <span>Akceptuję regulamin i politykę prywatności.</span>
+          </label>
+        </fieldset>
+
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+      </div>
+
+      <aside class="card summary">
+        <h3>Podsumowanie</h3>
+        <div id="summary-lines" class="summary__lines"></div>
+        <div class="summary__total">
+          <span>Razem</span>
+          <strong id="summary-total">0,00 zł</strong>
+        </div>
+        <p class="summary__note">Dostawa gratis od 149 zł. Płatność: BLIK, karta lub przelew.</p>
+        <button id="submit-order" class="btn btn--primary btn--block" type="submit">Przejdź do płatności →</button>
+        <p class="summary__secure">🔒 Bezpieczna płatność · dane szyfrowane</p>
+      </aside>
+    </form>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section section--alt">
+    <div class="section__head">
+      <p class="eyebrow">Pytania?</p>
+      <h2>Najczęstsze pytania</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Jakie zdjęcie się nadaje?</summary>
+        <p>Najlepiej ostre, dobrze oświetlone zdjęcie w JPG, PNG lub WEBP, minimum 1000 px szerokości. Portrety, zwierzęta, widoki – wszystko się nada. Każde zdjęcie sprawdzamy ręcznie przed drukiem.</p>
+      </details>
+      <details>
+        <summary>Ile trwa realizacja?</summary>
+        <p>Drukujemy w 24 godziny od potwierdzenia płatności, a paczkę wysyłamy w 1–2 dni robocze. Dostawa kurierem to zwykle kolejny 1–2 dni.</p>
+      </details>
+      <details>
+        <summary>Czy mogę zamówić kilka kubków z tym samym zdjęciem?</summary>
+        <p>Tak – wystarczy ustawić ilość w formularzu. Jeśli chcesz różne zdjęcia na różnych kubkach, złóż osobne zamówienia.</p>
+      </details>
+      <details>
+        <summary>Jak wygląda płatność?</summary>
+        <p>Obsługujemy BLIK, karty i przelewy przez Stripe. W wersji testowej (bez kluczy Stripe) płatność jest symulowana, żebyś mógł sprawdzić cały proces.</p>
+      </details>
+      <details>
+        <summary>Czy kubek z nadrukiem podlega zwrotowi?</summary>
+        <p>Produkty personalizowane nie podlegają standardowemu zwrotowi, ale jeśli kubek przyjdzie uszkodzony lub nadruk będzie wadliwy – wymienimy go na koszt firmy. Napisz na kontakt@fotokubek.pl.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div>
+      <a class="logo" href="/"><span class="logo__icon" aria-hidden="true">☕</span><span>Foto<b>Kubek</b></span></a>
+      <p>Kubki, które pamiętają więcej niż kawa.</p>
+    </div>
+    <div class="footer__links">
+      <a href="#kubki">Kubki</a>
+      <a href="#jak-to-dziala">Jak to działa</a>
+      <a href="#faq">FAQ</a>
+      <a href="/admin">Panel admina</a>
+    </div>
+  </div>
+  <p class="footer__copy">© 2026 FotoKubek · kontakt@fotokubek.pl</p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

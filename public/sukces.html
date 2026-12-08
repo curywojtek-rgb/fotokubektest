@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dziękujemy – FotoKubek</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="/"><span class="logo__icon" aria-hidden="true">☕</span><span>Foto<b>Kubek</b></span></a>
+</header>
+
+<main class="center-page">
+  <div class="card">
+    <div class="status-icon">🎉</div>
+    <h1 style="font-size:2rem">Dziękujemy za zamówienie!</h1>
+    <p style="color:var(--muted)">Numer zamówienia: <strong id="order-id">…</strong></p>
+    <p id="status-badge" class="badge" hidden></p>
+
+    <div id="order-content" hidden>
+      <div class="order-box" id="order-box"></div>
+      <p style="font-size:.9rem;color:var(--muted)">
+        Potwierdzenie i szczegóły realizacji wyślemy na e-mail podany w zamówieniu.
+        Kubek drukujemy w 24 h i wysyłamy w 1–2 dni robocze.
+      </p>
+    </div>
+
+    <p id="loading" style="color:var(--muted)">Ładowanie zamówienia…</p>
+    <p id="error" class="form-error" hidden></p>
+
+    <p style="margin-top:18px"><a class="btn btn--primary" href="/">Wróć do sklepu</a></p>
+  </div>
+</main>
+
+<script>
+'use strict';
+const orderId = new URLSearchParams(location.search).get('order');
+const $ = (s) => document.querySelector(s);
+const zl = (g) => (g / 100).toFixed(2).replace('.', ',') + ' zł';
+const STATUS = {
+  pending_payment: ['Oczekuje na płatność', 'badge--pending'],
+  paid: ['Opłacone', 'badge--paid'],
+  processing: ['W realizacji', 'badge--paid'],
+  shipped: ['Wysłane', 'badge--paid'],
+  cancelled: ['Anulowane', '']
+};
+
+async function load() {
+  if (!/^ord_[a-f0-9]+$/.test(orderId || '')) {
+    $('#loading').hidden = true;
+    $('#error').textContent = 'Nie znaleziono zamówienia.';
+    $('#error').hidden = false;
+    return;
+  }
+  try {
+    const res = await fetch(`/api/orders/${orderId}/summary`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Nie znaleziono zamówienia.');
+    $('#loading').hidden = true;
+    $('#order-id').textContent = data.id;
+    $('#order-content').hidden = false;
+    $('#order-box').innerHTML = data.items.map((it) =>
+      `<div class="summary__line"><span>${it.name} × ${it.qty}</span><span>${zl(it.price * it.qty)}</span></div>`
+    ).join('') + `<div class="summary__line" style="margin-top:8px"><strong>Razem</strong><strong>${zl(data.total)}</strong></div>`;
+    const [label, cls] = STATUS[data.status] || [data.status, ''];
+    $('#status-badge').textContent = label;
+    $('#status-badge').className = 'badge ' + cls;
+    $('#status-badge').hidden = false;
+    if (data.status === 'pending_payment') {
+      $('#status-badge').textContent = 'Płatność jeszcze się księguje – odśwież stronę za chwilę.';
+    }
+  } catch (err) {
+    $('#loading').hidden = true;
+    $('#error').textContent = err.message;
+    $('#error').hidden = false;
+  }
+}
+load();
+</script>
+</body>
+</html>

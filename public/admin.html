@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel admina – FotoKubek</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body class="admin-body">
+
+<!-- LOGOWANIE -->
+<div id="login-view" class="login-wrap">
+  <form id="login-form" class="card login-card" method="post" action="/admin-login" autocomplete="on">
+    <a class="logo login-logo" href="/"><span class="logo__icon" aria-hidden="true">☕</span><span>Foto<b>Kubek</b></span></a>
+    <h1>Panel administracyjny</h1>
+    <p class="login-sub">Zaloguj się, aby zarządzać sklepem.</p>
+    <label>Login
+      <input name="username" autocomplete="username" required placeholder="np. wojtula">
+    </label>
+    <label>Hasło
+      <span class="password-wrap">
+        <input name="password" type="password" autocomplete="current-password" required placeholder="••••••••">
+        <button type="button" id="toggle-password" class="password-toggle" aria-label="Pokaż hasło" title="Pokaż hasło">👁</button>
+      </span>
+    </label>
+    <p id="login-error" class="form-error" role="alert" hidden></p>
+    <button class="btn btn--primary btn--block" type="submit">Zaloguj się</button>
+    <p class="login-hint">
+      <strong>admin</strong> (Administrator) · <strong>wojtula</strong> (Właściciel)<br>
+      Hasła zmienisz w <code>.env</code> lub przez <code>node set-password.js</code>.
+    </p>
+  </form>
+</div>
+
+<!-- PANEL -->
+<div id="dashboard-view" hidden>
+  <header class="admin-header">
+    <a class="logo" href="/"><span class="logo__icon" aria-hidden="true">☕</span><span>Foto<b>Kubek</b></span></a>
+    <div class="admin-header__right">
+      <a href="/" class="admin-header__link" target="_blank" rel="noopener">Zobacz sklep ↗</a>
+      <span id="admin-user" class="admin-user"></span>
+      <button id="logout" class="btn btn--small btn--ghost admin-logout" type="button">Wyloguj</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="stats" id="stats">
+      <div class="stat"><span class="stat__label">Zamówienia</span><strong id="stat-orders">–</strong></div>
+      <div class="stat"><span class="stat__label">Do realizacji</span><strong id="stat-to-process">–</strong></div>
+      <div class="stat"><span class="stat__label">W realizacji</span><strong id="stat-in-progress">–</strong></div>
+      <div class="stat stat--accent"><span class="stat__label">Przychód</span><strong id="stat-revenue">–</strong></div>
+    </div>
+
+    <nav class="tabs" aria-label="Sekcje panelu">
+      <button class="tab is-active" data-tab="orders" type="button">Zamówienia</button>
+      <button class="tab" data-tab="products" type="button">Produkty</button>
+    </nav>
+
+    <section id="tab-orders">
+      <div class="toolbar">
+        <input id="orders-search" type="search" placeholder="Szukaj: numer, klient, e-mail…">
+        <select id="orders-filter">
+          <option value="">Wszystkie statusy</option>
+          <option value="pending_payment">Oczekuje na płatność</option>
+          <option value="paid">Opłacone</option>
+          <option value="processing">W realizacji</option>
+          <option value="shipped">Wysłane</option>
+          <option value="cancelled">Anulowane</option>
+        </select>
+        <button id="refresh-orders" class="btn btn--small btn--ghost" type="button">Odśwież ⟳</button>
+      </div>
+      <div id="orders-list" class="orders-list">
+        <p class="empty">Ładowanie zamówień…</p>
+      </div>
+    </section>
+
+    <section id="tab-products" hidden>
+      <div id="products-list" class="products-list">
+        <p class="empty">Ładowanie produktów…</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="photo-dialog" class="photo-dialog">
+  <img id="photo-full" alt="Zdjęcie zamówienia">
+  <form method="dialog"><button class="btn btn--small btn--ghost" type="submit">Zamknij</button></form>
+</dialog>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="/admin.js"></script>
+</body>
+</html>
